@@ -17,3 +17,11 @@ nums = list(map(int, input().split()))
 target = int(input())
 
 print(twoSum(nums, target))
+
+Time Complexity: O(n)
+- Array ko sirf ek baar traverse karte hain.
+- Dictionary lookup takes O(1) average time.
+- Therefore, overall TC = O(n).
+Space Complexity: O(n)
+- We use a dictionary seen to store elements and their indices.
+- In the worst case, it can store all n elements.
