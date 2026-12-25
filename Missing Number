@@ -1,0 +1,16 @@
+
+def missingNumber(nums):
+    n = len(nums)
+
+    expected_sum = n * (n + 1) // 2
+    actual_sum = sum(nums)
+
+    return expected_sum - actual_sum
+
+
+nums = list(map(int, input().split()))
+
+print(missingNumber(nums))
+
+- TC: O(n) – Calculating the sum of array elements takes O(n).
+- SC: O(1) – Only a constant number of variables are used.
