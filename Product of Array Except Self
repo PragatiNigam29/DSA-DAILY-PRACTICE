@@ -1,0 +1,26 @@
+
+def productExceptSelf(nums):
+    n = len(nums)
+    answer = [1] * n
+
+    prefix = 1
+
+    for i in range(n):
+        answer[i] = prefix
+        prefix = prefix * nums[i]
+
+    suffix = 1
+
+    for i in range(n - 1, -1, -1):
+        answer[i] = answer[i] * suffix
+        suffix = suffix * nums[i]
+
+    return answer
+
+
+nums = list(map(int, input().split()))
+
+print(productExceptSelf(nums))
+
+- TC: O(n) – Two traversals of the array.
+- SC: O(1) auxiliary space – Only two extra variables. The output array is not counted as auxiliary space.
