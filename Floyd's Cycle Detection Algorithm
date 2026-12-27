@@ -1,0 +1,28 @@
+
+def findDuplicate(nums):
+    slow = nums[0]
+    fast = nums[0]
+
+    while True:
+        slow = nums[slow]
+        fast = nums[nums[fast]]
+
+        if slow == fast:
+            break
+
+    slow = nums[0]
+
+    while slow != fast:
+        slow = nums[slow]
+        fast = nums[fast]
+
+    return slow
+
+
+nums = list(map(int, input().split()))
+
+print(findDuplicate(nums))
+
+
+- TC: O(n) – Floyd's cycle detection takes linear time.
+- SC: O(1) – Only two pointers are used.
