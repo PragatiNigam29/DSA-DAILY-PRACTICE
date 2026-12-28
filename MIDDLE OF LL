@@ -1,0 +1,52 @@
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+def middleNode(head):
+    slow = head
+    fast = head
+
+    while fast is not None and fast.next is not None:
+        slow = slow.next
+        fast = fast.next.next
+
+    return slow
+
+
+def createList(values):
+    if not values:
+        return None
+
+    head = Node(values[0])
+    current = head
+
+    for value in values[1:]:
+        current.next = Node(value)
+        current = current.next
+
+    return head
+
+
+def printList(head):
+    current = head
+
+    while current is not None:
+        print(current.data, end=" -> ")
+        current = current.next
+
+    print("None")
+
+
+values = list(map(int, input().split()))
+
+head = createList(values)
+
+middle = middleNode(head)
+
+printList(middle)
+
+- TC: O(n) – Fast pointer traverses the linked list.
+- SC: O(1) – Only two pointers are used.
