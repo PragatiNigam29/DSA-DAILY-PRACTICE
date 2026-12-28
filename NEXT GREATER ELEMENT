@@ -1,0 +1,30 @@
+
+def nextGreaterElement(nums1, nums2):
+    stack = []
+    greater = {}
+
+    for num in nums2:
+        while stack and num > stack[-1]:
+            smaller = stack.pop()
+            greater[smaller] = num
+
+        stack.append(num)
+
+    result = []
+
+    for num in nums1:
+        result.append(greater.get(num, -1))
+
+    return result
+
+
+nums1 = list(map(int, input().split()))
+nums2 = list(map(int, input().split()))
+
+print(nextGreaterElement(nums1, nums2))
+
+- Time Complexity (TC): O(n + m)
+Both arrays are traversed. Each element is pushed into and popped from the stack at most once.
+
+- Space Complexity (SC): O(n)
+The stack and hashmap can store up to n elements, where n = len(nums2).
